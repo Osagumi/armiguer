@@ -1,0 +1,6 @@
+venv/
+memoria.db
+__pycache__/
+*.pyc
+claude_client.py
+notion_api.py
