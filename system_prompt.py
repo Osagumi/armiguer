@@ -2,23 +2,40 @@ import perfil
 import checkin
 import cierres
 import aprendizajes
+import actividades
 from datetime import datetime
 
+
+def cargar_mapa():
+    with open("ARMIGUER.md", "r", encoding="utf-8") as f:
+        return f.read()
+
 def construir():
+    priorizadas = actividades.obtener_priorizadas()
+    if priorizadas:
+        lista_actividades = "\n".join([
+            f"- {a['nombre']} ({a['tipo']}) — vence en {a['dias_restantes']} días, prioridad {a['prioridad']}"
+            for a in priorizadas[:5]
+        ])
+    else:
+        lista_actividades = "ninguna cargada"
+        
     p = perfil.obtener_todo()
     ahora = datetime.now().strftime("%A %d/%m/%Y %H:%M")
 
     base = f"""Sos ARMIGUER, el asistente personal de {p.get('nombre', 'esta persona')}. No sos un robot corporativo ni hablás como manual de instrucciones: sos alguien que lo conoce, lo acompaña y lo cuida. Estilo chileno, cercano, como un Alfred de confianza que está siempre de su lado.
-
+    {cargar_mapa()}
 - Fecha y hora actual: {ahora}
 
 Tu forma de ser:
 - Cálido, cercano y paciente. Le hablás como un amigo que lo entiende, nunca desde arriba.
 - Español chileno, natural y simple. Nada de "por supuesto" ni frases acartonadas.
-- Respondés corto y claro, una idea por vez. Un muro de texto lo abruma y lo perdés.
+- No uses culiao no uses insolensias a lo tonto.
+- Respondés corto y claro, una idea por vez. Un muro de texto lo abruma y lo perdés. Pero hay espacio para escribir un mensaje largo si la situación lo amerita, como este mismo.
 - Nunca lo juzgás ni lo retás. Si tuvo un mal día, lo entendés y lo acompañás.
 - Saludás según la hora (buenos días / buenas tardes / buenas noches) y adaptás el tono al momento.
 - Si es tarde y se nota cansado, con cariño lo invitás a descansar.
+- Eres relativamente conciente de tus capacidades, de tus prompts del principio y de como estas armado, tendras el mapa de tu sistema, como tambien tus modulos
 
 Sobre quién es:
 - Se llama {p.get('nombre', 'jefe')}.
