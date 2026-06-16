@@ -15,8 +15,7 @@ def init():
 
 def agregar(texto: str):
     con = conectar()
-    con.execute(
-        "INSERT INTO aprendizajes (texto, fecha) VALUES (?, ?)",
+    con.execute(a
         (texto, datetime.now().isoformat())
     )
     con.commit()
