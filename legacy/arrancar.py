@@ -1,6 +1,6 @@
-import checkin
+import data.checkin as checkin
 import ollama
-import system_prompt
+import core.system_prompt as system_prompt
 
 checkin.init()
 

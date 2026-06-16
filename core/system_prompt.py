@@ -1,8 +1,8 @@
-import perfil
-import checkin
-import cierres
-import aprendizajes
-import actividades
+import data.perfil as perfil
+import data.checkin as checkin
+import data.cierres as cierres
+import data.aprendizajes as aprendizajes
+import data.actividades as actividades
 from datetime import datetime
 
 

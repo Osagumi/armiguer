@@ -2,15 +2,15 @@ import re
 from datetime import datetime
 from telegram import Update
 from telegram.ext import Application, MessageHandler, filters, ContextTypes
-import config
-import db
-import claude_client
-import memoria
-import system_prompt
-import checkin
-import pruebas
-import cierres
-import aprendizajes
+import data.config as config
+import data.db as db
+import core.claude_client as claude_client
+import data.memoria as memoria
+import core.system_prompt as system_prompt
+import data.checkin as checkin
+import data.pruebas as pruebas
+import data.cierres as cierres
+import data.aprendizajes as aprendizajes
 
 # Inicializar todas las tablas de una
 db.init_all()

@@ -10,6 +10,6 @@ def conectar():
 
 def init_all():
     # Crea/migra todas las tablas de una. Se llama una sola vez al arrancar.
-    import memoria, perfil, checkin, pruebas, cierres, aprendizajes
+    import data.memoria as memoria, data.perfil as perfil, data.checkin as checkin, data.pruebas as pruebas, data.cierres as cierres, data.aprendizajes as aprendizajes
     for m in (memoria, perfil, checkin, pruebas, cierres, aprendizajes):
         m.init()

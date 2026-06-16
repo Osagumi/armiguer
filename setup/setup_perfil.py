@@ -1,4 +1,4 @@
-import perfil
+import data.perfil as perfil
 
 perfil.init()
 

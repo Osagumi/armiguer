@@ -1,11 +1,11 @@
 import whisper
 import sounddevice as sd
 import numpy as np
-import claude_client
+import core.claude_client as claude_client
 import torch
 from kokoro import KPipeline
-import memoria
-import system_prompt
+import data.memoria as memoria
+import core.system_prompt as system_prompt
 
 # Inicializar memoria
 memoria.init()

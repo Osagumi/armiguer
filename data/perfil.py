@@ -1,4 +1,4 @@
-from db import conectar
+from data.db import conectar
 
 def init():
     con = conectar()

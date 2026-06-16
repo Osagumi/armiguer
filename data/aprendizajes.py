@@ -1,4 +1,4 @@
-from db import conectar
+from data.db import conectar
 from datetime import datetime
 
 def init():
